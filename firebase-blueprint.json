@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Cosmetic product (cream, supplement tablet, makeup, or serum) managed by the store administrator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Creme & Trattamenti",
+            "Pastiglie & Integratori",
+            "Trucchi & Make-up",
+            "Sieri & Elisir"
+          ]
+        },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "format": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "ingredients": { "type": "string", "maxLength": 2000 },
+        "usageInstructions": { "type": "string", "maxLength": 1500 },
+        "imageUrl": { "type": "string", "maxLength": 600000 },
+        "stock": { "type": "number" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "id",
+        "sku",
+        "name",
+        "subtitle",
+        "category",
+        "price",
+        "format",
+        "description",
+        "ingredients",
+        "imageUrl",
+        "stock",
+        "active",
+        "createdAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Guest customer purchase order created without user registration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "lastName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 50 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "province": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "locality": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "postalCode": { "type": "string", "minLength": 5, "maxLength": 10 },
+        "streetAddress": { "type": "string", "minLength": 3, "maxLength": 250 },
+        "taxCodeOrVat": { "type": "string", "maxLength": 50 },
+        "deliveryNotes": { "type": "string", "maxLength": 500 },
+        "itemsSummary": { "type": "string", "maxLength": 5000 },
+        "subtotal": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "codFee": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": {
+          "type": "string",
+          "enum": [
+            "card_stripe_nexi",
+            "bank_transfer_iban",
+            "paypal",
+            "cash_on_delivery"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Da Verificare / In Attesa",
+            "Pagato — Da Spedire",
+            "Spedito",
+            "Consegnato",
+            "Annullato"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "orderNumber",
+        "createdAt",
+        "firstName",
+        "lastName",
+        "email",
+        "phone",
+        "region",
+        "province",
+        "city",
+        "locality",
+        "postalCode",
+        "streetAddress",
+        "itemsSummary",
+        "subtotal",
+        "shippingCost",
+        "codFee",
+        "total",
+        "paymentMethod",
+        "status"
+      ]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Public newsletter subscriber providing first name, last name, and email address.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "lastName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "subscribedAt": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "firstName", "lastName", "email", "subscribedAt", "active"]
+    },
+    "NewsletterCampaign": {
+      "title": "NewsletterCampaign",
+      "description": "Record of a BCC (CCN) newsletter sent by the store administrator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "bccRecipientsCount": { "type": "number" },
+        "bccListText": { "type": "string", "maxLength": 10000 },
+        "sentAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "subject", "body", "bccRecipientsCount", "bccListText", "sentAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public payment settlement and shipping configuration set by the administrator.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 150 },
+        "companyLegalName": { "type": "string", "maxLength": 150 },
+        "vatNumber": { "type": "string", "maxLength": 50 },
+        "supportEmail": { "type": "string", "maxLength": 150 },
+        "supportPhone": { "type": "string", "maxLength": 50 },
+        "bankAccountHolder": { "type": "string", "maxLength": 150 },
+        "bankName": { "type": "string", "maxLength": 150 },
+        "iban": { "type": "string", "maxLength": 64 },
+        "bicSwift": { "type": "string", "maxLength": 32 },
+        "stripeOrNexiPaymentLink": { "type": "string", "maxLength": 500 },
+        "paypalMeOrBusinessEmail": { "type": "string", "maxLength": 150 },
+        "shippingStandardCost": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "cashOnDeliveryFee": { "type": "number" },
+        "arubaSmtpSenderEmail": { "type": "string", "maxLength": 150 }
+      },
+      "required": [
+        "storeName",
+        "companyLegalName",
+        "vatNumber",
+        "supportEmail",
+        "supportPhone",
+        "bankAccountHolder",
+        "bankName",
+        "iban",
+        "bicSwift",
+        "stripeOrNexiPaymentLink",
+        "paypalMeOrBusinessEmail",
+        "shippingStandardCost",
+        "freeShippingThreshold",
+        "cashOnDeliveryFee",
+        "arubaSmtpSenderEmail"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog of cosmetics products. Active products are publicly readable by guest shoppers; only admins can create, update, deactivate, or delete products."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Guest customer orders created without registration. Anyone can submit a valid order; only admins can read, list, update status, or delete orders (PII protection)."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter signups with firstName, lastName, and email. Anyone can create a subscription; only admins can read, list, update, or delete subscribers (PII isolation)."
+    },
+    "/newsletter_campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/NewsletterCampaign" },
+      "description": "Log of BCC (CCN) email campaigns sent by the store administrator."
+    },
+    "/store_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store configuration including IBAN bank details and shipping thresholds. Publicly readable by guests at checkout; writable only by admins."
+    }
+  }
+}

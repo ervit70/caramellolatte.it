@@ -1,0 +1,6 @@
+{
+  "name": "Lumière Botanica — E-Commerce Cosmesi & Admin",
+  "description": "E-commerce di cosmesi, creme, integratori e make-up con acquisto rapido senza registrazione, gestione amministrativa completa, newsletter CCN, backup e guida migrazione Aruba.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
